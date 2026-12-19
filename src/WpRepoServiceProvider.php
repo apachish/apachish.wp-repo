@@ -4,10 +4,13 @@ namespace Apachish\WpRepo;
 
 use Apachish\WpRepo\Console\CheckSitesCommand;
 use Apachish\WpRepo\Console\DeployCommand;
+use Apachish\WpRepo\Console\LicenseIssueCommand;
+use Apachish\WpRepo\Console\LicenseKeypairCommand;
 use Apachish\WpRepo\Console\PruneCommand;
 use Apachish\WpRepo\Console\SyncCommand;
 use Apachish\WpRepo\Contracts\EntitlementChecker;
 use Apachish\WpRepo\Livewire\Connections;
+use Apachish\WpRepo\Livewire\Licenses;
 use Apachish\WpRepo\Livewire\Logs;
 use Apachish\WpRepo\Livewire\PackageDetail;
 use Apachish\WpRepo\Livewire\Packages;
@@ -45,7 +48,10 @@ class WpRepoServiceProvider extends ServiceProvider
         $this->registerLivewire();
 
         if ($this->app->runningInConsole()) {
-            $this->commands([SyncCommand::class, DeployCommand::class, PruneCommand::class, CheckSitesCommand::class]);
+            $this->commands([
+                SyncCommand::class, DeployCommand::class, PruneCommand::class, CheckSitesCommand::class,
+                LicenseKeypairCommand::class, LicenseIssueCommand::class,
+            ]);
 
             $this->publishes([__DIR__.'/../config/wp-repo.php' => config_path('wp-repo.php')], 'wp-repo-config');
             $this->publishes([__DIR__.'/../database/migrations' => database_path('migrations')], 'wp-repo-migrations');
@@ -103,6 +109,7 @@ class WpRepoServiceProvider extends ServiceProvider
         Livewire::component('wp-repo.package-detail', PackageDetail::class);
         Livewire::component('wp-repo.connections', Connections::class);
         Livewire::component('wp-repo.sites', Sites::class);
+        Livewire::component('wp-repo.licenses', Licenses::class);
         Livewire::component('wp-repo.logs', Logs::class);
     }
 }

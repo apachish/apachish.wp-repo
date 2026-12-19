@@ -3,6 +3,7 @@
         'wp-repo.panel.packages' => 'packages',
         'wp-repo.panel.connections' => 'connections',
         'wp-repo.panel.sites' => 'sites',
+        'wp-repo.panel.licenses' => 'licenses',
         'wp-repo.panel.logs' => 'logs',
     ];
 @endphp
