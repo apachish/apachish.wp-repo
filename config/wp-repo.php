@@ -77,7 +77,6 @@ return [
         'prefix' => 'api/wp-updates',
         'middleware' => ['throttle:60,1'],
     ],
-
     'panel' => [
         'enabled' => true,
         'prefix' => 'panel/{api_key}/wp-repo',
