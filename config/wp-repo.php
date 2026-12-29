@@ -35,6 +35,10 @@ return [
     // Header token for POST /sites/register (leave empty to disable the endpoint).
     'registration_token' => env('WP_REPO_REGISTRATION_TOKEN'),
 
+    // Header token (X-License-Api-Token) for POST /license/issue and GET /license/products.
+    // Only your own WooCommerce shop server should hold this value — never a customer site.
+    'license_api_token' => env('WP_REPO_LICENSE_API_TOKEN'),
+
     // Files/dirs removed from every built package (fnmatch, same idea as .distignore).
     // A .distignore file inside the repo is honoured as well.
     'distignore' => [
