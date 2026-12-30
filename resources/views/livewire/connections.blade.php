@@ -17,7 +17,7 @@
     @endif
 
     <div class="flex justify-end">
-        <button wire:click="create" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500">{{ __('wp-repo::messages.add_connection') }}</button>
+        <button type="button" wire:click="create" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500">{{ __('wp-repo::messages.add_connection') }}</button>
     </div>
 
     @if ($showForm)

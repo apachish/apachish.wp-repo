@@ -16,7 +16,7 @@
 
     <div class="flex flex-wrap items-center justify-between gap-3">
         <h2 class="text-lg font-semibold">{{ __('wp-repo::messages.license_products') }}</h2>
-        <button wire:click="$toggle('showProductForm')" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500">
+        <button type="button" wire:click="$toggle('showProductForm')" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500">
             {{ __('wp-repo::messages.add_license_product') }}
         </button>
     </div>

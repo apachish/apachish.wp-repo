@@ -33,7 +33,7 @@
             <button class="rounded-md border border-slate-300 px-3 py-2 dark:border-slate-600">{{ __('wp-repo::messages.assign_package') }}</button>
         </form>
 
-        <button wire:click="$toggle('showForm')" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500">{{ __('wp-repo::messages.add_site') }}</button>
+        <button type="button" wire:click="$toggle('showForm')" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500">{{ __('wp-repo::messages.add_site') }}</button>
     </div>
 
     @if ($showForm)
