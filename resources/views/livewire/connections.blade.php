@@ -1,4 +1,4 @@
-<div dir="{{ in_array(app()->getLocale(), ['fa', 'ar', 'he']) ? 'rtl' : 'ltr' }}"
+﻿<div dir="{{ in_array(app()->getLocale(), ['fa', 'ar', 'he']) ? 'rtl' : 'ltr' }}"
      class="mx-auto max-w-6xl space-y-5 p-6 text-slate-800 dark:text-slate-100">
     @include('wp-repo::partials.nav', ['active' => 'connections'])
 
@@ -26,13 +26,13 @@
 
             <label class="space-y-1 text-sm">
                 <span>{{ __('wp-repo::messages.name') }}</span>
-                <input wire:model="form.name" type="text" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
-                @error('form.name') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                <input wire:model="form.name" type="text" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
+                @error('form.name') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
             </label>
 
             <label class="space-y-1 text-sm">
                 <span>{{ __('wp-repo::messages.provider') }}</span>
-                <select wire:model.live="form.provider" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
+                <select wire:model.live="form.provider" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
                     <option value="github">GitHub</option>
                     <option value="gitlab">GitLab</option>
                     <option value="gitea">Gitea / Forgejo</option>
@@ -43,15 +43,15 @@
                 <span>{{ __('wp-repo::messages.token') }}</span>
                 <input wire:model="form.token" type="password" autocomplete="off" dir="ltr"
                        placeholder="{{ $editingId ? __('wp-repo::messages.token_keep') : '' }}"
-                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
-                @error('form.token') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
+                @error('form.token') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
             </label>
 
             <label class="space-y-1 text-sm">
                 <span>{{ __('wp-repo::messages.api_url') }}</span>
                 <input wire:model="form.api_url" type="url" dir="ltr" placeholder="https://git.example.com/api/v1"
-                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
-                @error('form.api_url') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
+                @error('form.api_url') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
             </label>
 
             <div class="flex gap-2 sm:col-span-2">
@@ -78,12 +78,12 @@
                             <div class="font-medium">{{ $connection->name }}</div>
                             <div class="text-xs text-slate-500" dir="ltr">{{ $connection->provider }}@if ($connection->api_url) · {{ $connection->api_url }}@endif</div>
                         </td>
-                        <td class="px-4 py-2"><input readonly dir="ltr" value="{{ $connection->webhookUrl() }}" onclick="this.select()" class="w-full min-w-64 rounded border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"></td>
+                        <td class="px-4 py-2"><input readonly dir="ltr" value="{{ $connection->webhookUrl() }}" onclick="this.select()" class="w-full min-w-64 rounded border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-xs dark:border-slate-700 dark:bg-slate-950 text-slate-900 dark:text-slate-100"></td>
                         <td class="px-4 py-2">{{ $connection->packages_count }}</td>
                         <td class="space-x-3 px-4 py-2 text-xs rtl:space-x-reverse">
                             <button wire:click="edit({{ $connection->id }})" class="hover:underline">{{ __('wp-repo::messages.edit') }}</button>
                             <button wire:click="regenerateSecret({{ $connection->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="hover:underline">{{ __('wp-repo::messages.regenerate_secret') }}</button>
-                            <button wire:click="delete({{ $connection->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="text-red-600 hover:underline">{{ __('wp-repo::messages.delete') }}</button>
+                            <button wire:click="delete({{ $connection->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="text-red-600 dark:text-red-400 hover:underline">{{ __('wp-repo::messages.delete') }}</button>
                         </td>
                     </tr>
                 @empty

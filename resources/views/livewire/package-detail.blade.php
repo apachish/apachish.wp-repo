@@ -1,4 +1,4 @@
-<div dir="{{ in_array(app()->getLocale(), ['fa', 'ar', 'he']) ? 'rtl' : 'ltr' }}"
+﻿<div dir="{{ in_array(app()->getLocale(), ['fa', 'ar', 'he']) ? 'rtl' : 'ltr' }}"
      class="mx-auto max-w-6xl space-y-5 p-6 text-slate-800 dark:text-slate-100">
     @include('wp-repo::partials.nav', ['active' => 'packages'])
 
@@ -30,7 +30,7 @@
                     </div>
                     <div class="space-x-3 text-sm rtl:space-x-reverse">
                         <button wire:click="setStable({{ $version->id }}, {{ $version->is_stable ? 'false' : 'true' }})" class="hover:underline">{{ __('wp-repo::messages.stable') }}: {{ $version->is_stable ? '✓' : '✗' }}</button>
-                        <button wire:click="deleteVersion({{ $version->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="text-red-600 hover:underline">{{ __('wp-repo::messages.delete') }}</button>
+                        <button wire:click="deleteVersion({{ $version->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="text-red-600 dark:text-red-400 hover:underline">{{ __('wp-repo::messages.delete') }}</button>
                     </div>
                 </div>
                 <p class="mt-1 break-all font-mono text-xs text-slate-500" dir="ltr">sha256 {{ $version->checksum }}</p>

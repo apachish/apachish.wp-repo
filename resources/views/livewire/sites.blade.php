@@ -1,4 +1,4 @@
-<div dir="{{ in_array(app()->getLocale(), ['fa', 'ar', 'he']) ? 'rtl' : 'ltr' }}"
+﻿<div dir="{{ in_array(app()->getLocale(), ['fa', 'ar', 'he']) ? 'rtl' : 'ltr' }}"
      class="mx-auto max-w-6xl space-y-5 p-6 text-slate-800 dark:text-slate-100">
     @include('wp-repo::partials.nav', ['active' => 'sites'])
 
@@ -18,14 +18,14 @@
         <form wire:submit="assign" class="flex flex-wrap items-end gap-2 text-sm">
             <label class="space-y-1">
                 <span>{{ __('wp-repo::messages.site') }}</span>
-                <select wire:model="assignSite" class="rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-900">
+                <select wire:model="assignSite" class="rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-900 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
                     <option value="">—</option>
                     @foreach ($allSites as $s) <option value="{{ $s->id }}">{{ $s->domain }}</option> @endforeach
                 </select>
             </label>
             <label class="space-y-1">
                 <span>{{ __('wp-repo::messages.package') }}</span>
-                <select wire:model="assignPackage" class="rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-900">
+                <select wire:model="assignPackage" class="rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-900 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
                     <option value="">—</option>
                     @foreach ($allPackages as $p) <option value="{{ $p->id }}">{{ $p->name }} ({{ $p->slug }})</option> @endforeach
                 </select>
@@ -40,13 +40,13 @@
         <form wire:submit="createSite" class="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:grid-cols-2 dark:border-slate-700 dark:bg-slate-900">
             <label class="space-y-1 text-sm">
                 <span>{{ __('wp-repo::messages.domain') }}</span>
-                <input wire:model="domain" type="text" dir="ltr" placeholder="example.com" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
-                @error('domain') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                <input wire:model="domain" type="text" dir="ltr" placeholder="example.com" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
+                @error('domain') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
             </label>
             <label class="space-y-1 text-sm">
                 <span>{{ __('wp-repo::messages.wp_path') }}</span>
-                <input wire:model="wp_path" type="text" dir="ltr" placeholder="/var/www/sites/example" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
-                @error('wp_path') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                <input wire:model="wp_path" type="text" dir="ltr" placeholder="/var/www/sites/example" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
+                @error('wp_path') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
             </label>
             <div class="sm:col-span-2">
                 <button class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500">{{ __('wp-repo::messages.save') }}</button>
@@ -67,7 +67,7 @@
                 <div class="space-x-3 text-sm rtl:space-x-reverse">
                     <button wire:click="updateAll({{ $site->id }})" class="text-indigo-600 hover:underline dark:text-indigo-400">{{ __('wp-repo::messages.update_all') }}</button>
                     <button wire:click="regenerateKey({{ $site->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="hover:underline">{{ __('wp-repo::messages.regenerate') }}</button>
-                    <button wire:click="deleteSite({{ $site->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="text-red-600 hover:underline">{{ __('wp-repo::messages.delete') }}</button>
+                    <button wire:click="deleteSite({{ $site->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="text-red-600 dark:text-red-400 hover:underline">{{ __('wp-repo::messages.delete') }}</button>
                 </div>
             </header>
 
@@ -87,15 +87,15 @@
                                 <td class="px-4 py-2">
                                     <div class="flex items-center gap-1" dir="ltr">
                                         <input wire:model="pins.{{ $sp->id }}" type="text" placeholder="{{ $sp->target_version ?? __('wp-repo::messages.target_version') }}"
-                                               class="w-28 rounded-md border border-slate-300 bg-white px-2 py-1 text-xs dark:border-slate-600 dark:bg-slate-950">
+                                               class="w-28 rounded-md border border-slate-300 bg-white px-2 py-1 text-xs dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
                                         <button wire:click="pin({{ $sp->id }})" class="text-xs text-indigo-600 hover:underline dark:text-indigo-400">{{ __('wp-repo::messages.pin') }}</button>
                                     </div>
-                                    @error('pins.'.$sp->id) <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                                    @error('pins.'.$sp->id) <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
                                 </td>
                                 <td class="space-x-3 px-4 py-2 text-xs rtl:space-x-reverse">
                                     <button wire:click="toggleAuto({{ $sp->id }})" class="hover:underline">{{ __('wp-repo::messages.auto_update') }}: {{ $sp->auto_update ? '✓' : '✗' }}</button>
                                     <button wire:click="updateNow({{ $sp->id }})" class="text-indigo-600 hover:underline dark:text-indigo-400">{{ __('wp-repo::messages.update_now') }}</button>
-                                    <button wire:click="removeAssignment({{ $sp->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="text-red-600 hover:underline">{{ __('wp-repo::messages.delete') }}</button>
+                                    <button wire:click="removeAssignment({{ $sp->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="text-red-600 dark:text-red-400 hover:underline">{{ __('wp-repo::messages.delete') }}</button>
                                 </td>
                             </tr>
                         @empty

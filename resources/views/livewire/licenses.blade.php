@@ -1,4 +1,4 @@
-<div dir="{{ in_array(app()->getLocale(), ['fa', 'ar', 'he']) ? 'rtl' : 'ltr' }}"
+﻿<div dir="{{ in_array(app()->getLocale(), ['fa', 'ar', 'he']) ? 'rtl' : 'ltr' }}"
      class="mx-auto max-w-6xl space-y-5 p-6 text-slate-800 dark:text-slate-100">
     @include('wp-repo::partials.nav', ['active' => 'licenses'])
 
@@ -26,13 +26,13 @@
             <label class="space-y-1 text-sm">
                 <span>{{ __('wp-repo::messages.slug') }}</span>
                 <input wire:model="product_slug" type="text" dir="ltr" placeholder="wc-bulk-product-editor-pro"
-                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
-                @error('product_slug') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
+                @error('product_slug') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
             </label>
             <label class="space-y-1 text-sm">
                 <span>{{ __('wp-repo::messages.name') }}</span>
                 <input wire:model="product_name" type="text" placeholder="WC Bulk Product Editor Pro"
-                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
+                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
             </label>
             <div class="sm:col-span-2">
                 <button class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500">{{ __('wp-repo::messages.save') }}</button>
@@ -54,7 +54,7 @@
                     <button wire:click="regenerateKeypair({{ $product->id }})" wire:confirm="{{ __('wp-repo::messages.regenerate_keypair_confirm') }}" class="hover:underline">
                         {{ __('wp-repo::messages.regenerate') }}
                     </button>
-                    <button wire:click="deleteProduct({{ $product->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="text-red-600 hover:underline">
+                    <button wire:click="deleteProduct({{ $product->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="text-red-600 dark:text-red-400 hover:underline">
                         {{ __('wp-repo::messages.delete') }}
                     </button>
                 </div>
@@ -77,25 +77,25 @@
                         <label class="space-y-1 text-sm">
                             <span>{{ __('wp-repo::messages.domain') }}</span>
                             <input wire:model="issue_domain" type="text" dir="ltr" placeholder="customer-site.com"
-                                   class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
-                            @error('issue_domain') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                                   class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
+                            @error('issue_domain') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
                         </label>
                         <label class="space-y-1 text-sm">
                             <span>{{ __('wp-repo::messages.days') }}</span>
                             <input wire:model="issue_days" type="number" min="0" dir="ltr" placeholder="365"
-                                   class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
+                                   class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
                             <span class="text-xs text-slate-500">{{ __('wp-repo::messages.days_hint') }}</span>
                         </label>
                         <label class="space-y-1 text-sm">
                             <span>{{ __('wp-repo::messages.customer_name') }}</span>
                             <input wire:model="issue_customer" type="text"
-                                   class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
+                                   class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
                         </label>
                         <label class="space-y-1 text-sm">
                             <span>{{ __('wp-repo::messages.customer_email') }}</span>
                             <input wire:model="issue_email" type="email" dir="ltr"
-                                   class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
-                            @error('issue_email') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                                   class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
+                            @error('issue_email') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
                         </label>
                         <div class="flex items-center gap-3 sm:col-span-2">
                             <button class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500">{{ __('wp-repo::messages.issue_license') }}</button>

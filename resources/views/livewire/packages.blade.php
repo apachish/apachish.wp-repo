@@ -1,4 +1,4 @@
-<div dir="{{ in_array(app()->getLocale(), ['fa', 'ar', 'he']) ? 'rtl' : 'ltr' }}"
+﻿<div dir="{{ in_array(app()->getLocale(), ['fa', 'ar', 'he']) ? 'rtl' : 'ltr' }}"
      class="mx-auto max-w-6xl space-y-5 p-6 text-slate-800 dark:text-slate-100">
     @include('wp-repo::partials.nav', ['active' => 'packages'])
 
@@ -8,7 +8,7 @@
 
     <div class="flex items-center justify-between gap-3">
         <input wire:model.live.debounce.300ms="search" type="search" placeholder="{{ __('wp-repo::messages.search') }}"
-               class="w-full max-w-xs rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900">
+               class="w-full max-w-xs rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
         <button wire:click="create" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500">
             {{ __('wp-repo::messages.add_package') }}
         </button>
@@ -23,14 +23,14 @@
             <label class="space-y-1 text-sm">
                 <span>{{ __('wp-repo::messages.slug') }}</span>
                 <input wire:model="form.slug" type="text" dir="ltr" @disabled($locked)
-                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-950">
-                @error('form.slug') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
+                @error('form.slug') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
             </label>
 
             <label class="space-y-1 text-sm">
                 <span>{{ __('wp-repo::messages.type') }}</span>
                 <select wire:model="form.type" @disabled($locked)
-                        class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-950">
+                        class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
                     <option value="plugin">{{ __('wp-repo::messages.plugin') }}</option>
                     <option value="theme">{{ __('wp-repo::messages.theme') }}</option>
                 </select>
@@ -39,21 +39,21 @@
             <label class="space-y-1 text-sm">
                 <span>{{ __('wp-repo::messages.name') }}</span>
                 <input wire:model="form.name" type="text"
-                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
-                @error('form.name') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
+                @error('form.name') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
             </label>
 
             <label class="space-y-1 text-sm">
                 <span>{{ __('wp-repo::messages.repo') }} (owner/repo)</span>
                 <input wire:model="form.repo" type="text" dir="ltr" placeholder="acme/my-plugin"
-                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
-                @error('form.repo') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                       class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
+                @error('form.repo') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
             </label>
 
             <label class="space-y-1 text-sm">
                 <span>{{ __('wp-repo::messages.connection') }}</span>
                 <select wire:model="form.wp_git_connection_id"
-                        class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950">
+                        class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-950 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20">
                     <option value="">—</option>
                     @foreach ($connections as $c)
                         <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->provider }})</option>
@@ -62,7 +62,7 @@
                 @if ($connections->isEmpty())
                     <p class="text-xs text-amber-600"><a href="{{ route('wp-repo.panel.connections',['api_key' =>  data_get($project,"api_key")]) }}" wire:navigate class="underline">{{ __('wp-repo::messages.no_connection_hint') }}</a></p>
                 @endif
-                @error('form.wp_git_connection_id') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                @error('form.wp_git_connection_id') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
             </label>
 
             <div class="flex items-end gap-6 text-sm">
@@ -106,7 +106,7 @@
                         <td class="space-x-2 px-4 py-2 rtl:space-x-reverse">
                             <button wire:click="sync({{ $package->id }})" class="text-indigo-600 hover:underline dark:text-indigo-400">{{ __('wp-repo::messages.sync') }}</button>
                             <button wire:click="edit({{ $package->id }})" class="hover:underline">{{ __('wp-repo::messages.edit') }}</button>
-                            <button wire:click="delete({{ $package->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="text-red-600 hover:underline">{{ __('wp-repo::messages.delete') }}</button>
+                            <button wire:click="delete({{ $package->id }})" wire:confirm="{{ __('wp-repo::messages.confirm') }}" class="text-red-600 dark:text-red-400 hover:underline">{{ __('wp-repo::messages.delete') }}</button>
                         </td>
                     </tr>
                 @empty
