@@ -1,4 +1,4 @@
-﻿<div dir="{{ in_array(app()->getLocale(), ['fa', 'ar', 'he']) ? 'rtl' : 'ltr' }}"
+<div dir="{{ in_array(app()->getLocale(), ['fa', 'ar', 'he']) ? 'rtl' : 'ltr' }}"
      class="mx-auto max-w-6xl space-y-5 p-6 text-slate-800 dark:text-slate-100">
     @include('wp-repo::partials.nav', ['active' => 'sites'])
 
